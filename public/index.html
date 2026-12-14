@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Knowledge Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div>
+          <h1>Knowledge Assistant</h1>
+          <p>Answers from company policies · cited sources only</p>
+        </div>
+        <div class="team-select">
+          <label for="team">Team access</label>
+          <select id="team" aria-label="Team API key">
+            <!-- filled by app.js -->
+          </select>
+        </div>
+      </header>
+
+      <main id="chat" class="chat" role="log" aria-live="polite">
+        <div class="welcome">
+          <h2>Ask about HR, finance, or company-wide policies</h2>
+          <p>Pick a team to see documents your role can access.</p>
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+      </main>
+
+      <footer class="composer">
+        <form id="form">
+          <textarea
+            id="input"
+            rows="1"
+            placeholder="Ask a question…"
+            aria-label="Question"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" id="send">Send</button>
+        </form>
+        <p class="hint">Shift+Enter for a new line. Answers are grounded in indexed documents for the selected team.</p>
+      </footer>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

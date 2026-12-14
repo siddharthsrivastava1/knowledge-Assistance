@@ -1,0 +1,28 @@
+{
+  "name": "secure-knowledge-assistant",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx --env-file=.env src/server.ts",
+    "start": "tsx src/server.ts",
+    "test": "tsx --test --env-file=.env 'tests/{access,route,attacks,rateLimit}.test.ts'",
+    "test:integration": "RUN_GROQ_TESTS=1 tsx --test --env-file=.env tests/agent.integration.test.ts",
+    "eval": "tsx --env-file=.env eval/run.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "@huggingface/transformers": "^4.3.2",
+    "@langchain/core": "^1.5.4",
+    "@langchain/langgraph": "^1.7.8",
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "@qdrant/js-client-rest": "^1.20.0",
+    "express": "^4.21.0",
+    "gray-matter": "^4.0.3",
+    "tsx": "^4.20.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
